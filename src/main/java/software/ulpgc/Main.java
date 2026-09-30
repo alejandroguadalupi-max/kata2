@@ -11,7 +11,7 @@ public class Main {
         File file = new File("document.txt");
         System.out.println(file.length());
         System.out.println(LocalDateTime.ofEpochSecond(file.lastModified() / 1000, 0, ZoneOffset.UTC));
-        try (FileReader reader = new FileReader(file)) {
+        try (Reader reader = new FileReader(file)) {
             String s = reader.readAllAsString();
             System.out.println(s);
         }
