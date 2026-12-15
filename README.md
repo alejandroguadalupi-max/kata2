@@ -115,12 +115,10 @@ misma: cargador, entidad, transformación y escritor.
 
 | Repetición | Fecha | Tiempo | Variación |
 |---|---|---|---|
-| Rep 1 | 15/12/2026 | 40 min | Origen: fichero. Destinos: consola y fichero |
-| Rep 2 | 15/12/2026 | 30 min | Origen: URL (argumento de Main). Errores HTTP controlados |
-| Rep 3 | dd/mm/aaaa | xx min | Origen y destino en memoria (depuración con los tests) |
-
-Conclusión: (se completa tras la Rep 3)
-
+| Rep 1 | 15/12/2026 | 60 min | Origen: fichero. Destinos: consola y fichero |
+| Rep 2 | 15/12/2026 | 17 min | Origen: URL (argumento de Main). Errores HTTP controlados |
+| Rep 3 | 15/12/2026 | 12 min | Origen y destino en memoria (depuración con los tests) |
+Conclusión: la Rep 1 fue la más lenta (60 min) por problemas de entorno: Maven sin cargar en IntelliJ, clases creadas fuera del paquete y ficheros nuevos que no entraban en el commit. En la Rep 2 (17 min) ya no hubo esos problemas y apareció un fallo real: con `http://` la URL devolvía una redirección y el programa mostraba una tabla vacía sin avisar, así que se añadió la comprobación del código HTTP. En la Rep 3 (12 min) todo salió a la primera y pude centrarme en depurar con orígenes y destinos en memoria.
 ## Vídeo
 
 **PENDIENTE — pega aquí el enlace**
