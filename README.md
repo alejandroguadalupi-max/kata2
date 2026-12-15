@@ -116,7 +116,7 @@ misma: cargador, entidad, transformación y escritor.
 | Repetición | Fecha | Tiempo | Variación |
 |---|---|---|---|
 | Rep 1 | 15/12/2026 | 40 min | Origen: fichero. Destinos: consola y fichero |
-| Rep 2 | dd/mm/aaaa | xx min | Origen: URL (argumento de Main) |
+| Rep 2 | 15/12/2026 | 30 min | Origen: URL (argumento de Main). Errores HTTP controlados |
 | Rep 3 | dd/mm/aaaa | xx min | Origen y destino en memoria (depuración con los tests) |
 
 Conclusión: (se completa tras la Rep 3)
