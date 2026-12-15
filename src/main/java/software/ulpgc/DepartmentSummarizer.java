@@ -17,7 +17,7 @@ public class DepartmentSummarizer {
     }
 
     private DepartmentSummary summaryOf(String department, List<Employee> employees) {
-          double average = employees.stream().mapToInt(Employee::monthlyIncome).average().orElse(0);
-      return new DepartmentSummary(department, employees.size(), average);
+        double average = employees.stream().mapToInt(Employee::monthlyIncome).average().orElse(0);
+        return new DepartmentSummary(department, employees.size(), average);
     }
 }

@@ -75,6 +75,15 @@ El resumen se escribe en la consola (`System.out`) y también en el fichero `sum
     java -cp target/classes software.ulpgc.Main "http://"
     Error: Invalid URL: http://
 
+Si la URL responde con un código distinto de 200 (por ejemplo, una redirección `http` →
+`https` o una página inexistente), no se procesa una respuesta vacía en silencio:
+
+    Error: URL answered HTTP 301: http://raw.githubusercontent.com/...
+    Error: URL answered HTTP 404: https://raw.githubusercontent.com/...
+
+Este caso se descubrió en la Rep 2: con `http://` en vez de `https://`, la primera versión
+mostraba una tabla vacía sin ningún aviso.
+
 Una fila mal formada se informa con su número de línea, por ejemplo
 `Error: Row 2 is invalid: it has 2 columns`.
 
@@ -107,7 +116,7 @@ misma: cargador, entidad, transformación y escritor.
 | Repetición | Fecha | Tiempo | Variación |
 |---|---|---|---|
 | Rep 1 | 15/12/2026 | 40 min | Origen: fichero. Destinos: consola y fichero |
-| Rep 2 | dd/mm/aaaa | xx min | Origen: URL (argumento de Main) |
+| Rep 2 | 15/12/2026 | 30 min | Origen: URL (argumento de Main). Errores HTTP controlados |
 | Rep 3 | dd/mm/aaaa | xx min | Origen y destino en memoria (depuración con los tests) |
 
 Conclusión: (se completa tras la Rep 3)
